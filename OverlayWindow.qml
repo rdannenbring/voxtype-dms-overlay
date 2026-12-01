@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // One full-screen layer-shell surface per monitor. It draws:
 //   • a full-screen dim (screens without the active window), OR
@@ -129,7 +130,7 @@ PanelWindow {
                 width: win.daemon ? win.daemon.micIconSize : 128
                 height: width
 
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     visible: !win.daemon || win.daemon.micIconPath === ""
                     name: "mic"
@@ -207,7 +208,7 @@ PanelWindow {
         border.width: 2
         border.color: win.daemon ? win.daemon.borderColor : "white"
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: "close"
             size: 26
