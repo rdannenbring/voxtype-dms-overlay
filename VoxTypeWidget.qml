@@ -4,6 +4,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Bar-widget half of the composite plugin: a "tray"-style control for VoxType.
 // The pill reflects VoxType's state (published by OverlayDaemon via a plugin
@@ -408,7 +409,7 @@ PluginComponent {
                 spacing: Theme.spacingXS
                 anchors.centerIn: parent
 
-                DankIcon {
+                DIcon {
                     id: pillIcon
                     name: root.stateIcon()
                     size: Theme.barIconSize(root.barThickness, -2)
@@ -470,7 +471,7 @@ PluginComponent {
                 }
             }
 
-            DankIcon {
+            DIcon {
                 id: vIcon
                 name: root.stateIcon()
                 size: Theme.barIconSize(root.barThickness, -2)
@@ -535,7 +536,7 @@ PluginComponent {
                             Row {
                                 anchors.left: parent.left; anchors.leftMargin: Theme.spacingM
                                 anchors.verticalCenter: parent.verticalCenter; spacing: Theme.spacingS
-                                DankIcon { name: modelData.icon; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                                DIcon { name: modelData.icon; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                                 StyledText { text: modelData.label; font.pixelSize: Theme.fontSizeNormal; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                             }
                             MouseArea {
@@ -571,7 +572,7 @@ PluginComponent {
                             anchors.leftMargin: Theme.spacingM
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Theme.spacingS
-                            DankIcon { name: modelData.icon; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                            DIcon { name: modelData.icon; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                             StyledText { text: modelData.label; font.pixelSize: Theme.fontSizeNormal; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         }
                         MouseArea {
@@ -596,10 +597,10 @@ PluginComponent {
                         anchors.leftMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingS
-                        DankIcon { name: "keyboard"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "keyboard"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         StyledText { text: "Output: " + root.modeLabel(root.currentMode); font.pixelSize: Theme.fontSizeNormal; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                     }
-                    DankIcon {
+                    DIcon {
                         anchors.right: parent.right; anchors.rightMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         name: root.outputExpanded ? "expand_less" : "expand_more"
@@ -627,7 +628,7 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter; spacing: Theme.spacingS
                             StyledText { text: modelData.l; font.pixelSize: Theme.fontSizeNormal - 1; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         }
-                        DankIcon {
+                        DIcon {
                             visible: modelData.v === root.currentMode
                             anchors.right: parent.right; anchors.rightMargin: Theme.spacingM
                             anchors.verticalCenter: parent.verticalCenter
@@ -656,7 +657,7 @@ PluginComponent {
                         anchors.right: expandIcon.left; anchors.rightMargin: Theme.spacingS
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingS
-                        DankIcon { name: "settings_voice"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "settings_voice"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         StyledText {
                             text: "Mic: " + root.micLabelFor(root.currentDevice)
                             font.pixelSize: Theme.fontSizeNormal; color: Theme.surfaceText
@@ -665,7 +666,7 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
-                    DankIcon {
+                    DIcon {
                         id: expandIcon
                         anchors.right: parent.right; anchors.rightMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
@@ -700,7 +701,7 @@ PluginComponent {
                             maximumLineCount: 1
                             wrapMode: Text.NoWrap
                         }
-                        DankIcon {
+                        DIcon {
                             id: micCheck
                             visible: modelData.name === root.currentDevice
                             anchors.right: parent.right; anchors.rightMargin: Theme.spacingM
@@ -728,14 +729,14 @@ PluginComponent {
                     Row {
                         anchors.left: parent.left; anchors.leftMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter; spacing: Theme.spacingS
-                        DankIcon { name: "memory"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "memory"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         StyledText {
                             text: "Engine: " + (root.currentEngine ? (root.currentEngine.charAt(0).toUpperCase() + root.currentEngine.slice(1)) : "—")
                             font.pixelSize: Theme.fontSizeNormal; color: Theme.surfaceText
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
-                    DankIcon {
+                    DIcon {
                         anchors.right: parent.right; anchors.rightMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         name: root.engineExpanded ? "expand_less" : "expand_more"
@@ -788,7 +789,7 @@ PluginComponent {
                     Row {
                         anchors.left: parent.left; anchors.leftMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter; spacing: Theme.spacingS
-                        DankIcon { name: "groups"; size: 18; color: root.meetingBusy ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "groups"; size: 18; color: root.meetingBusy ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         StyledText {
                             text: "Meeting: " + root.meetingStatusLabel()
                             font.pixelSize: Theme.fontSizeNormal
@@ -796,7 +797,7 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
-                    DankIcon {
+                    DIcon {
                         anchors.right: parent.right; anchors.rightMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         name: root.meetingExpanded ? "expand_less" : "expand_more"
@@ -822,7 +823,7 @@ PluginComponent {
                         Row {
                             anchors.left: parent.left; anchors.leftMargin: Theme.spacingM + 26
                             anchors.verticalCenter: parent.verticalCenter; spacing: Theme.spacingS
-                            DankIcon { name: modelData.icon; size: 16; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                            DIcon { name: modelData.icon; size: 16; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                             StyledText { text: modelData.label; font.pixelSize: Theme.fontSizeNormal - 1; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         }
                         MouseArea {
@@ -859,10 +860,10 @@ PluginComponent {
                         anchors.leftMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingS
-                        DankIcon { name: "layers"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "layers"; size: 18; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                         StyledText { text: "Recording overlay"; font.pixelSize: Theme.fontSizeNormal; color: Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                     }
-                    DankIcon {
+                    DIcon {
                         anchors.right: parent.right
                         anchors.rightMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter

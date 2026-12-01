@@ -4,7 +4,7 @@
   "description": "VoxType for DankMaterialShell: a state-reactive recording overlay (dims every monitor, cuts out the active window on Hyprland, pulsing mic) plus a bar/tray control widget — start/stop the daemon, switch output mode, pick your microphone, switch engine, and run meetings from your DMS bar.",
   "category": "utilities",
   "version": "1.2.0",
-  "requires_dms": ">=1.5.0",
+  "requires_dms": ">=2.0.0",
   "author": "Robert Dannenbring",
   "license": "MIT",
   "repo": "https://github.com/rdannenbring/voxtype-dms-overlay",
